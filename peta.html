@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Peta Titik Panas Interaktif — BaraVerse</title>
+  <meta name="description" content="Peta pemantauan anomali suhu permukaan bumi berdasarkan deteksi sensor satelit cuaca & lingkungan (VIIRS/MODIS) serta laporan partisipatif warga.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  
+  <!-- Leaflet CSS Lokal (Bebas Masalah CORS & Offline Ready) -->
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+  
+  <!-- CSS Utama, Komponen & Peta Khusus -->
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/map.css">
+</head>
+<body>
+
+
+  <!-- Global Header & Navigation -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Navigasi Utama">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.svg" alt="Logo BaraVerse" class="brand__logo">
+        <div class="brand__text">
+          <span class="brand__title">BaraVerse</span>
+          <span class="brand__tagline">WIA 2026 • Transparansi Publik</span>
+        </div>
+      </a>
+
+      <!-- Desktop & Mobile Menu -->
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link">Beranda</a></li>
+        <li><a href="peta.html" class="nav-link active">Peta Titik Panas</a></li>
+        <li><a href="daerah.html" class="nav-link">Detail Daerah</a></li>
+        <li><a href="lapor.html" class="nav-link">Lapor Asap</a></li>
+        <li><a href="metodologi.html" class="nav-link">Data & Metodologi</a></li>
+        <li><a href="roadmap.html" class="nav-link">Roadmap</a></li>
+      </ul>
+
+      <!-- CTA Navigasi -->
+      <div class="header-actions">
+        <a href="lapor.html" class="btn btn-sm btn-accent">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 9v4m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+          </svg>
+          Lapor Asap
+        </a>
+
+        <!-- Tombol Hamburger Mobile -->
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Buka Menu Navigasi" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="6" x2="20" y2="6"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="18" x2="20" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Konten Utama: Workspace Peta 3 Kolom -->
+  <main class="site-main" style="background-color: var(--bg-page);">
+    
+    <!-- Header Mini Penjelas Halaman -->
+    <div style="background: var(--bg-surface); border-bottom: 1px solid var(--border-color); padding: 0.75rem 1.5rem;">
+      <div style="max-width: 1440px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
+        <div>
+          <h1 style="font-size: 1.25rem; font-weight: 800; color: var(--text-primary); margin: 0;">Peta Sebaran Titik Panas & Laporan Warga</h1>
+          <p style="font-size: 0.8125rem; color: var(--text-muted); margin: 0;">Visualisasi anomali termal sensor satelit (VIIRS/MODIS) dan partisipasi laporan lapangan.</p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <span class="badge badge--demo" id="badgeDataSource">Arsip Historis NASA FIRMS VIIRS</span>
+          <a href="metodologi.html" class="btn btn-sm btn-outline" style="font-size: 0.75rem; padding: 0.25rem 0.5rem;">
+            Batasan Metodologi
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Layout 3 Kolom: Sidebar Kontrol - Peta Tengah - Panel Detail -->
+    <div class="map-page-layout">
+      
+      <!-- 1. SIDEBAR FILTER & KONTROL (KIRI) -->
+      <aside class="map-sidebar" aria-label="Kontrol Filter Peta">
+        <div class="map-sidebar__title">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+          </svg>
+          Filter Pemantauan
+        </div>
+
+        <!-- Kartu Counter Titik Aktif -->
+        <div class="map-counter-card">
+          <div class="map-counter-card__num" id="activeHotspotCount">--</div>
+          <div class="map-counter-card__label" id="totalHotspotSub">Menghitung titik aktif...</div>
+        </div>
+
+        <!-- Filter 1: Provinsi / Wilayah -->
+        <div>
+          <label for="filterProvince" class="filter-section-title">Wilayah Pengamatan</label>
+          <select id="filterProvince" class="form-select">
+            <option value="all">Semua Wilayah Indonesia</option>
+            <optgroup label="Wilayah Pulau">
+              <option value="sumatera">Pulau Sumatera</option>
+              <option value="jawa">Pulau Jawa</option>
+              <option value="kalimantan">Pulau Kalimantan</option>
+              <option value="sulawesi">Pulau Sulawesi</option>
+              <option value="nusa tenggara">Bali &amp; Nusa Tenggara</option>
+              <option value="maluku">Kepulauan Maluku</option>
+              <option value="papua">Pulau Papua</option>
+            </optgroup>
+            <optgroup label="Provinsi Rawan Prioritas">
+              <option value="riau">Riau</option>
+              <option value="jambi">Jambi</option>
+              <option value="sumatera selatan">Sumatera Selatan</option>
+              <option value="kalimantan barat">Kalimantan Barat</option>
+              <option value="kalimantan tengah">Kalimantan Tengah</option>
+              <option value="kalimantan selatan">Kalimantan Selatan</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <!-- Filter 2: Tingkat Kepercayaan (Confidence) -->
+        <div>
+          <span class="filter-section-title">Tingkat Kepercayaan (Confidence)</span>
+          <div class="pill-group">
+            <div class="pill-item">
+              <input type="radio" id="confAll" name="filterConfidence" value="all" checked>
+              <label for="confAll">Semua</label>
+            </div>
+            <div class="pill-item">
+              <input type="radio" id="confHigh" name="filterConfidence" value="Tinggi">
+              <label for="confHigh">Tinggi (h)</label>
+            </div>
+            <div class="pill-item">
+              <input type="radio" id="confMed" name="filterConfidence" value="Sedang">
+              <label for="confMed">Sedang (n)</label>
+            </div>
+            <div class="pill-item">
+              <input type="radio" id="confLow" name="filterConfidence" value="Rendah">
+              <label for="confLow">Rendah (l)</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Filter 3: Rentang Waktu -->
+        <div>
+          <label for="filterTimeRange" class="filter-section-title">Rentang Waktu Deteksi</label>
+          <select id="filterTimeRange" class="form-select">
+            <option value="24h">24 Jam Terakhir</option>
+            <option value="48h">48 Jam Terakhir</option>
+            <option value="7d">7 Hari Terakhir</option>
+            <option value="all" selected>Seluruh Data Dataset</option>
+          </select>
+        </div>
+
+        <!-- Toggle Layer Laporan Warga -->
+        <div>
+          <span class="filter-section-title">Lapisan Data Partisipatif</span>
+          <label class="layer-toggle">
+            <input type="checkbox" id="toggleReportsLayer" checked>
+            <span>Tampilkan Laporan Warga Sekitar</span>
+          </label>
+        </div>
+
+        <!-- Legenda Peta (Map Legend) -->
+        <div>
+          <span class="filter-section-title">Legenda Simbol Peta</span>
+          <div class="map-legend">
+            <div class="legend-item">
+              <span class="legend-dot legend-dot--high"></span>
+              <span><strong>Kepercayaan Tinggi (High / h)</strong> — Prioritas Verifikasi</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot legend-dot--med"></span>
+              <span><strong>Kepercayaan Sedang (Nominal / n)</strong> — Indikasi Termal</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot legend-dot--low"></span>
+              <span><strong>Kepercayaan Rendah (Low / l)</strong> — Anomali Lemah</span>
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot legend-dot--report"></span>
+              <span><strong>Laporan Warga</strong> — Ground Check Partisipatif</span>
+            </div>
+          </div>
+          <!-- Keterangan Etika & Batasan Deteksi Satelit -->
+          <div class="alert-box alert-box--warning" style="margin-top: 0.75rem; padding: 0.65rem 0.75rem; font-size: 0.72rem; line-height: 1.45;">
+            <div class="alert-box__content">
+              <strong>⚠️ Penegasan Etika Data:</strong>
+              Titik panas (<em>hotspot</em>) merupakan deteksi radiasi anomali termal oleh sensor satelit, <strong>bukan bukti pasti kebakaran hutan/lahan</strong> di lapangan. Dibutuhkan verifikasi lapangan (<em>ground check</em>) resmi sebelum penarikan kesimpulan.
+            </div>
+          </div>
+        </div>
+
+        <!-- Tombol Reset Filter -->
+        <button id="btnResetFilters" class="btn btn-outline" style="width: 100%; font-size: 0.8125rem;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Reset Filter & Peta
+        </button>
+      </aside>
+
+      <!-- 2. CANVAS PETA INTERAKTIF (TENGAH) -->
+      <section class="map-canvas-container" aria-label="Kanvas Peta Interaktif">
+        
+        <!-- Status Overlay Melayang di Atas Peta -->
+        <div class="map-status-overlay">
+          <span class="map-status-overlay__dot"></span>
+          <span id="mapOverlayStatusText">Satelit: VIIRS (Suomi-NPP) • Memuat Data...</span>
+        </div>
+
+        <!-- Kontainer Elemen Leaflet -->
+        <div id="mainMap"></div>
+      </section>
+
+      <!-- 3. PANEL DETAIL SLIDE-OVER (KANAN) -->
+      <aside class="map-detail-panel" aria-label="Panel Detail Titik Panas">
+        <div class="detail-panel__header">
+          <span class="detail-panel__title">Detail Informasi Titik</span>
+          <span class="badge badge--demo" id="detailPanelBadge" style="font-size: 0.65rem;">FIRMS</span>
+        </div>
+
+        <div class="detail-panel__content" id="detailPanelContent">
+          <!-- State Awal Sebelum Titik Diklik -->
+          <div class="detail-placeholder">
+            <div class="detail-placeholder__icon">📍</div>
+            <p><strong>Pilih Salah Satu Titik Panas</strong></p>
+            <p style="font-size: 0.8125rem; line-height: 1.5; margin-top: 0.5rem;">
+              Klik pada salah satu marker di peta untuk menampilkan tanggal, waktu pengamatan, satelit, tingkat kepercayaan (confidence), daya radiatif (FRP), suhu kecerahan, dan koordinat geografis.
+            </p>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+    <!-- Global Footer -->
+  <footer class="site-footer">
+  <!-- Bagian Atas Footer (Brand / Deskripsi) -->
+  <div class="footer-container">
+    <div class="footer-brand">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.svg" alt="Logo BaraVerse" class="brand__logo">
+        <span class="brand__title">BaraVerse</span>
+      </a>
+      <p>Inisiatif platform transparansi publik untuk memantau titik panas karhutla, pelaporan warga, dan keterbukaan informasi mitigasi bencana di Indonesia.</p>
+      <div class="badge badge--demo" style="width: fit-content;">PROTOTIPE WIA 2026</div>
+    </div>
+  </div>
+
+  <!-- Bagian Bawah Footer (Di Bawah Garis) -->
+  <div class="footer-bottom">
+    <div class="footer-bottom__container">
+      <span>© 2026 BaraVerse • Dikembangkan untuk Kompetisi Web Inovasi & Aplikasi (WIA) 2026</span>
+      <span>Etika Data: Indikasi Anomali Satelit ≠ Pembuktian Kebakaran Pasti</span>
+    </div>
+  </div>
+</footer>
+
+  <!-- Leaflet JS Lokal (Bebas Masalah CORS & Offline Ready) -->
+  <script src="assets/vendor/leaflet/leaflet.js"></script>
+  
+  <!-- Skrip Aplikasi, Dataset Demo & Logika Peta -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data/hotspots-demo.js"></script>
+  <script src="assets/js/data/regions-demo.js"></script>
+  <script src="assets/js/data/reports-demo.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/map.js"></script>
+</body>
+</html>

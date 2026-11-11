@@ -56,6 +56,30 @@ git clone (dri github)
 
 Berikut merupakan perkembangan pengerjaan platform BaraVerse hingga tahap First Draft Submission:
 
-✅ Halaman Beranda (halaman utama/awal website)
-✅ Halaman Peta titik panas (halaman untuk melihat detail titik panas didalam peta)
+✅ Halaman Beranda — Menampilkan pengenalan platform dan ringkasan informasi titik panas.
 
+✅ Halaman Peta Titik Panas — Menampilkan persebaran titik panas melalui peta interaktif dengan fitur penyaringan data.
+
+✅ Halaman Detail Daerah — Menyajikan indikator wilayah, cuplikan peta titik panas, informasi anggaran, dan simulator perbandingan anggaran.
+
+✅ Halaman Lapor Asap — Menyediakan formulir pelaporan indikasi asap atau kebakaran oleh masyarakat.
+
+✅ Halaman Data & Metodologi — Menjelaskan sumber data, metode pengolahan, dan informasi terkait penggunaan data.
+
+✅ Halaman Roadmap — Menampilkan rencana pengembangan platform BaraVerse.
+
+🎯 5. Tujuan Project
+
+BaraVerse dikembangkan untuk:
+
+Mempermudah masyarakat dalam mengakses informasi mengenai indikasi titik panas di Indonesia.
+
+Meningkatkan pemahaman publik mengenai perbedaan antara hotspot dan kejadian kebakaran yang telah terkonfirmasi.
+
+Menyediakan media partisipasi masyarakat melalui fitur pelaporan.
+
+Menyajikan informasi daerah dan anggaran kebencanaan dalam bentuk yang lebih mudah dipahami.
+
+Mendorong transparansi dan kepedulian publik terhadap permasalahan kebakaran hutan dan lahan.
+
+BaraVerse — SEE THE SIGNS,  SHARE THE TRUTH 🔥

@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data & Metodologi — BaraVerse</title>
+  <meta name="description" content="Keterbukaan metodologi pengolahan data titik panas, standar kepercayaan satelit, rujukan resmi, dan keterbatasan teknologi BaraVerse.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/metodologi.css">
+</head>
+<body>
+
+  <!-- Global Header & Navigation -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Navigasi Utama">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.svg" alt="Logo BaraVerse" class="brand__logo">
+        <div class="brand__text">
+          <span class="brand__title">BaraVerse</span>
+          <span class="brand__tagline">WIA 2026 • Transparansi Publik</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link">Beranda</a></li>
+        <li><a href="peta.html" class="nav-link">Peta Titik Panas</a></li>
+        <li><a href="daerah.html" class="nav-link">Detail Daerah</a></li>
+        <li><a href="lapor.html" class="nav-link">Lapor Asap</a></li>
+        <li><a href="metodologi.html" class="nav-link active">Data &amp; Metodologi</a></li>
+        <li><a href="roadmap.html" class="nav-link">Roadmap</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <a href="lapor.html" class="btn btn-sm btn-accent">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 9v4m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+          </svg>
+          Lapor Asap
+        </a>
+
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Buka Menu Navigasi" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="6" x2="20" y2="6"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="18" x2="20" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Konten Utama: Data & Metodologi -->
+  <main class="site-main">
+    <div class="container">
+      
+      <!-- Page Header sesuai Wireframe (DATA • P2) -->
+      <div class="metod-page-header">
+        <h1>Data &amp; Metodologi</h1>
+        <span class="metod-page-badge">DATA &bull; P2</span>
+      </div>
+      <p class="metod-page-desc">
+        Dari mana angka di website ini berasal, seberapa bisa dipercaya, dan bagaimana mengunduh dataset keterbukaan secara transparan.
+      </p>
+
+      <!-- Pintasan Tab Navigasi Halaman -->
+      <nav class="metod-tabs-nav" aria-label="Pintasan Seksi">
+        <a href="#sumber-data" class="metod-tab-btn">Sumber Data</a>
+        <a href="#cara-membaca" class="metod-tab-btn">Cara Membaca Data</a>
+        <a href="#alur-metodologi" class="metod-tab-btn">Alur Metodologi</a>
+        <a href="#keterbatasan-data" class="metod-tab-btn">Keterbatasan Data</a>
+        <a href="#unduh-data" class="metod-tab-btn">Unduh Data</a>
+      </nav>
+
+      <!-- 1. SUMBER DATA (Tabel 4 Kolom sesuai Wireframe) -->
+      <section class="metod-section" id="sumber-data">
+        <div class="metod-section-header">
+          <h2>Sumber Data</h2>
+          <span class="metod-section-badge">SUMBER DATA</span>
+        </div>
+        
+        <div class="metod-data-table-wrap">
+          <table class="metod-data-table">
+            <thead>
+              <tr>
+                <th style="width: 22%;">Data</th>
+                <th style="width: 28%;">Sumber</th>
+                <th style="width: 20%;">Pembaruan</th>
+                <th style="width: 30%;">Batasan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Data">
+                  <strong>Titik panas (Hotspot)</strong>
+                </td>
+                <td data-label="Sumber">
+                  <a href="https://firms.modaps.eosdis.nasa.gov/" target="_blank" rel="noopener" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">NASA FIRMS</a> (Sensor VIIRS 375m &amp; MODIS 1km)
+                </td>
+                <td data-label="Pembaruan">
+                  Tiap 3–6 jam (orbit satelit Suomi-NPP &amp; NOAA-20)
+                </td>
+                <td data-label="Batasan">
+                  Indikasi anomali termal satelit, <strong>bukan kebakaran pasti</strong>. Perlu verifikasi darat.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Data">
+                  <strong>Luas terbakar</strong>
+                </td>
+                <td data-label="Sumber">
+                  <a href="https://sipongi.menlhk.go.id/" target="_blank" rel="noopener" style="color: var(--color-primary); text-decoration: underline; font-weight: 600;">SiPongi KLHK</a> / Rekapitulasi BNPB
+                </td>
+                <td data-label="Pembaruan">
+                  Bulanan / Pascakejadian
+                </td>
+                <td data-label="Batasan">
+                  Agregasi tingkat provinsi, estimasi citra spektral sebelum patok ukur definitif lapangan.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Data">
+                  <strong>Anggaran (BTT &amp; Mitigasi)</strong>
+                </td>
+                <td data-label="Sumber">
+                  Portal Satu Data Daerah / Publikasi DPA BPBD &amp; BPKAD
+                </td>
+                <td data-label="Pembaruan">
+                  Tahun anggaran berjalan (2021–2024)
+                </td>
+                <td data-label="Batasan">
+                  <span class="badge-sampel">DATA SAMPEL</span> Belanja Tidak Terduga (BTT) bercampur dengan bencana non-karhutla lain.
+                </td>
+              </tr>
+              <tr>
+                <td data-label="Data">
+                  <strong>Laporan warga</strong>
+                </td>
+                <td data-label="Sumber">
+                  Fitur partisipasi Lapor Asap BaraVerse (lokal browser)
+                </td>
+                <td data-label="Pembaruan">
+                  Real-time interaktif (localStorage)
+                </td>
+                <td data-label="Batasan">
+                  <span class="badge-sampel">DATA DEMO</span> Purwarupa kompetisi mahasiswa, belum terhubung ke instansi darurat resmi.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. CARA MEMBACA DATA (3 Kartu Sesuai Wireframe + Parameter Lengkap) -->
+      <section class="metod-section" id="cara-membaca">
+        <div class="metod-section-header">
+          <h2>Cara Membaca Data</h2>
+          <span class="metod-section-badge">CARA MEMBACA</span>
+        </div>
+
+        <div class="metod-cara-grid">
+          <!-- Kartu 1: Titik Panas Bukan Kebakaran -->
+          <div class="metod-cara-card">
+            <div class="metod-cara-card-icon">🔥</div>
+            <h3>Titik panas bukan kebakaran pasti</h3>
+            <p>
+              Sensor satelit mendeteksi <em>thermal anomaly</em> (perbedaan suhu signifikan relatif terhadap area sekitar). Tanah kering terbuka, seng pabrik panas, dan pantulan batu dapat memicu anomali suhu tanpa ada kobaran api aktif.
+            </p>
+          </div>
+
+          <!-- Kartu 2: Tingkat Kepercayaan Satelit -->
+          <div class="metod-cara-card">
+            <div class="metod-cara-card-icon">🎯</div>
+            <h3>Tingkat kepercayaan (Confidence)</h3>
+            <p>
+              Algoritma NASA FIRMS membagi titik pantau ke dalam 3 level kepercayaan:
+              <br>&bull; <strong>Rendah:</strong> Potensi pantulan/awan.
+              <br>&bull; <strong>Sedang (Nominal):</strong> Terdeteksi jelas di vegetasi.
+              <br>&bull; <strong>Tinggi:</strong> Anomali panas sangat kuat tanpa awan.
+            </p>
+          </div>
+
+          <!-- Kartu 3: Anggaran sebagai Konteks -->
+          <div class="metod-cara-card">
+            <div class="metod-cara-card-icon">⚖️</div>
+            <h3>Anggaran sebagai konteks</h3>
+            <p>
+              Besaran Belanja Tidak Terduga (BTT) bukan ukuran performa tunggal penanganan daerah. Nilai simulasi komparasi disajikan sebagai ilustrasi daya serap mitigasi, bukan realisasi anggaran absolut pemerintah.
+            </p>
+          </div>
+        </div>
+
+        <!-- Penjelasan Tambahan: FRP & Suhu Kecerahan -->
+        <div style="margin-top: 1.25rem; padding: 1rem 1.25rem; background: var(--bg-surface-alt); border-radius: var(--radius-md); border-left: 4px solid var(--color-primary);">
+          <strong style="color: var(--color-primary); font-size: 0.875rem; display: block; margin-bottom: 0.25rem;">
+            Parameter Fisika: Fire Radiative Power (FRP) &amp; Suhu Kecerahan (Kelvin)
+          </strong>
+          <p style="font-size: 0.8125rem; color: var(--text-secondary); margin: 0; line-height: 1.55;">
+            <strong>FRP (Megawatt/MW)</strong> mengukur laju pelepasan energi termal radiasi dari api aktif, membantu membedakan kobaran biomassa berintensitas tinggi dengan anomali panas permukaan kecil. <strong>Suhu Kecerahan (Channel I-4 / 375m)</strong> mencatat intensitas pancaran radiasi inframerah gelombang menengah yang sensitif terhadap kebakaran hutan.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. ALUR METODOLOGI (5 Langkah Transparansi) -->
+      <section class="metod-section" id="alur-metodologi">
+        <div class="metod-section-header">
+          <h2>Alur Metodologi BaraVerse</h2>
+          <span class="metod-section-badge">ALUR SISTEM</span>
+        </div>
+        <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
+          Platform BaraVerse menerapkan rantai transparansi terpadu dari pengamatan orbit angkasa hingga akuntabilitas publik terbuka:
+        </p>
+
+        <div class="metod-cara-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+          <div class="metod-cara-card" style="border-top: 3px solid var(--color-primary);">
+            <div style="font-size: 0.75rem; font-weight: 800; color: var(--color-primary); margin-bottom: 0.25rem;">LANGKAH 01</div>
+            <h3 style="font-size: 0.95rem;">Deteksi Satelit</h3>
+            <p style="font-size: 0.75rem;">NASA FIRMS VIIRS/MODIS memindai anomali suhu permukaan bumi tiap siklus orbit harian.</p>
+          </div>
+
+          <div class="metod-cara-card" style="border-top: 3px solid #1565C0;">
+            <div style="font-size: 0.75rem; font-weight: 800; color: #1565C0; margin-bottom: 0.25rem;">LANGKAH 02</div>
+            <h3 style="font-size: 0.95rem;">Pelaporan Warga</h3>
+            <p style="font-size: 0.75rem;">Masyarakat di sekitar lokasi mengirimkan kesaksian kepulan asap dan lokasi melalui form Lapor Asap.</p>
+          </div>
+
+          <div class="metod-cara-card" style="border-top: 3px solid var(--color-accent);">
+            <div style="font-size: 0.75rem; font-weight: 800; color: var(--color-accent); margin-bottom: 0.25rem;">LANGKAH 03</div>
+            <h3 style="font-size: 0.95rem;">Verifikasi Silang</h3>
+            <p style="font-size: 0.75rem;">Sistem mencocokkan koordinat laporan warga dengan radius titik panas satelit terdekat secara spasial.</p>
+          </div>
+
+          <div class="metod-cara-card" style="border-top: 3px solid #059669;">
+            <div style="font-size: 0.75rem; font-weight: 800; color: #059669; margin-bottom: 0.25rem;">LANGKAH 04</div>
+            <h3 style="font-size: 0.95rem;">Tindak Lanjut</h3>
+            <p style="font-size: 0.75rem;">Status penanganan disimulasikan secara bertahap dalam 5 fase terbuka yang dapat dipantau publik.</p>
+          </div>
+
+          <div class="metod-cara-card" style="border-top: 3px solid #7C3AED;">
+            <div style="font-size: 0.75rem; font-weight: 800; color: #7C3AED; margin-bottom: 0.25rem;">LANGKAH 05</div>
+            <h3 style="font-size: 0.95rem;">Transparansi Hasil</h3>
+            <p style="font-size: 0.75rem;">Dataset titik panas dan rekaman laporan warga dapat diunduh bebas (.CSV) untuk riset publik.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. KETERBATASAN TEKNOLOGI & DATA -->
+      <section class="metod-section" id="keterbatasan-data">
+        <div class="metod-section-header">
+          <h2>Keterbatasan Data &amp; Integritas Publik</h2>
+          <span class="metod-section-badge">BATASAN &amp; ETIKA</span>
+        </div>
+        
+        <div class="alert-box alert-box--warning" style="margin-top: 0; margin-bottom: 1rem;">
+          <div class="alert-box__icon">⚠️</div>
+          <div class="alert-box__content">
+            <strong>Kejujuran Ilmiah Mengenai Keterbatasan Data:</strong>
+            <p style="margin: 0.35rem 0 0.5rem; font-size: 0.8125rem; color: #78350F;">
+              Transparansi sejati berarti berani menyampaikan batasan teknis agar publik tidak salah menafsirkan data:
+            </p>
+            <ol style="margin-left: 1.25rem; font-size: 0.8125rem; color: #78350F; line-height: 1.6;">
+              <li><strong>Kebakaran Gambut Bawah Permukaan (Smoldering):</strong> Api pada kedalaman gambut sering kali membara tanpa lidah api permukaan, menghasilkan suhu relatif rendah yang tidak dapat ditangkap sensor optik satelit.</li>
+              <li><strong>Tutupan Awan &amp; Kabut Asap (False Negative):</strong> Awan hujan tebal atau kabut asap masif dapat memblokir pantulan inframerah sehingga titik api di darat tidak terdeteksi satelit saat melintas.</li>
+              <li><strong>Resolusi Spasial Sensor:</strong> 1 piksel deteksi VIIRS mewakili area 375m &times; 375m (MODIS 1km). Titik panas mewakili area piksel tersebut, bukan koordinat api tunggal berukuran sentimeter.</li>
+              <li><strong>Status Prototipe Kompetisi Mahasiswa:</strong> Seluruh modul web, pelacak laporan, dan simulasi anggaran dirancang untuk kompetisi WIA 2026. Jangan digunakan sebagai rujukan komando darurat kebakaran aktif tanpa arahan BNPB / BPBD.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. UNDUH DATA TERBUKA (Sesuai Wireframe: Titik Panas, Anggaran, Dokumen) -->
+      <section class="metod-section" id="unduh-data">
+        <div class="metod-section-header">
+          <h2>Unduh Data</h2>
+          <span class="metod-section-badge">UNDUH DATA</span>
+        </div>
+        <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 1rem;">
+          Unduh dataset terbuka untuk riset mahasiswa, jurnalisme data, dan pemantauan relawan lingkungan:
+        </p>
+
+        <div class="metod-unduh-list">
+          
+          <!-- Baris 1: Titik Panas NASA FIRMS CSV -->
+          <div class="metod-unduh-row">
+            <div class="metod-unduh-info">
+              <div class="unduh-title">Titik panas satelit NASA FIRMS</div>
+              <div class="unduh-meta">
+                Rentang: 21 Oktober 2026 • Format CSV UTF-8 (Kompatibel Excel, QGIS) • Sumber data aktif peta
+              </div>
+            </div>
+            <button id="btnDownloadHotspotsCsv" class="btn-unduh-csv">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Unduh CSV
+            </button>
+          </div>
+
+          <!-- Baris 2: Laporan Warga & Anggaran Per Daerah CSV -->
+          <div class="metod-unduh-row">
+            <div class="metod-unduh-info">
+              <div class="unduh-title">
+                Rekapitulasi laporan warga &amp; sampel anggaran daerah
+                <span class="badge-sampel">DATA SAMPEL</span>
+              </div>
+              <div class="unduh-meta">
+                Laporan warga terverifikasi simulasi • Ringkasan indikator daerah • Format CSV UTF-8
+              </div>
+            </div>
+            <button id="btnDownloadReportsCsv" class="btn-unduh-csv">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              Unduh CSV
+            </button>
+          </div>
+
+          <!-- Baris 3: Metodologi Lengkap (Status Dokumen Terbuka Sesuai Wireframe) -->
+          <div class="metod-unduh-row">
+            <div class="metod-unduh-info">
+              <div class="unduh-title">Metodologi lengkap &amp; kamus data</div>
+              <div class="unduh-meta">
+                Dokumen penjelasan standar ilmiah &amp; panduan riset • PDF (Tersedia pada rilis final)
+              </div>
+            </div>
+            <a href="javascript:void(0)" onclick="alert('Dokumen PDF Metodologi Lengkap sedang difinalisasi untuk publikasi final WIA 2026. Silakan gunakan format CSV di atas untuk data mentah.');" class="btn-unduh-pdf" title="Sedang difinalisasi">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              Unduh PDF (Segera)
+            </a>
+          </div>
+
+        </div>
+
+        <div class="metod-unduh-footer">
+          Terakhir diperbarui: 21 Oktober 2026, 14:00 WIB • Lisensi data: Terbuka untuk riset edukasi non-komersial (WIA 2026) dengan atribusi BaraVerse.
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <img src="assets/images/logo.svg" alt="Logo BaraVerse" class="brand__logo">
+          <span class="brand__title">BaraVerse</span>
+        </a>
+        <p>Inisiatif platform transparansi publik untuk memantau titik panas karhutla, pelaporan warga, dan keterbukaan informasi mitigasi bencana di Indonesia.</p>
+        <div class="badge badge--demo" style="width: fit-content;">PROTOTIPE WIA 2026</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom__container">
+        <span>© 2026 BaraVerse • Dikembangkan untuk Kompetisi Web Inovasi &amp; Aplikasi (WIA) 2026</span>
+        <span>Etika Data: Indikasi Anomali Satelit ≠ Pembuktian Kebakaran Pasti</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/data/hotspots-demo.js"></script>
+  <script src="assets/js/data/regions-demo.js"></script>
+  <script src="assets/js/data/reports-demo.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/metodologi.js"></script>
+</body>
+</html>

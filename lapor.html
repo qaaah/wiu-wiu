@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lapor Asap — BaraVerse</title>
+  <meta name="description" content="Kirimkan laporan indikasi kepulan asap dan lacak status verifikasi serta tindak lanjut penanganan di lapangan.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="assets/css/lapor.css">
+</head>
+<body>
+
+  <!-- Global Header & Navigation -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Navigasi Utama">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.svg" alt="Logo BaraVerse" class="brand__logo">
+        <div class="brand__text">
+          <span class="brand__title">BaraVerse</span>
+          <span class="brand__tagline">WIA 2026 • Transparansi Publik</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link">Beranda</a></li>
+        <li><a href="peta.html" class="nav-link">Peta Titik Panas</a></li>
+        <li><a href="daerah.html" class="nav-link">Detail Daerah</a></li>
+        <li><a href="lapor.html" class="nav-link active">Lapor Asap</a></li>
+        <li><a href="metodologi.html" class="nav-link">Data &amp; Metodologi</a></li>
+        <li><a href="roadmap.html" class="nav-link">Roadmap</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <a href="lapor.html" class="btn btn-sm btn-accent">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 9v4m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+          </svg>
+          Lapor Asap
+        </a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Buka Menu Navigasi" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="6" x2="20" y2="6"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="18" x2="20" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="site-main">
+    <div class="container">
+
+      <!-- Page Title -->
+      <div class="lapor-page-header">
+        <h1>Lapor Asap</h1>
+        <span class="lapor-page-badge">LAPOR &bull; P2</span>
+      </div>
+
+      <!-- Demo Alert Banner -->
+      <div class="lapor-demo-banner" role="alert">
+        <span class="demo-label">DATA DEMO</span>
+        <p>
+          Fitur ini masih contoh. Laporan belum diteruskan ke instansi. Untuk keadaan darurat, hubungi
+          <strong>BPBD / nomor darurat setempat</strong>.
+          Data laporan hanya tersimpan di browser (localStorage) dan tidak dikirim ke server.
+        </p>
+      </div>
+
+      <!-- Mobile Tab Switcher -->
+      <div class="lapor-mobile-tabs" id="laporMobileTabs">
+        <button class="tab-btn active" data-target="left" onclick="switchMobileTab('left')">Buat laporan</button>
+        <button class="tab-btn" data-target="right" onclick="switchMobileTab('right')">Lacak laporan</button>
+      </div>
+
+      <!-- Two-column grid -->
+      <div class="lapor-grid-layout">
+
+        <!-- ===== KOLOM KIRI: FORMULIR ===== -->
+        <div class="lapor-left-col">
+          <div class="lapor-card">
+            <div class="lapor-card-header">
+              <h2>Formulir laporan</h2>
+              <span class="lapor-section-badge">FORMULIR LAPORAN</span>
+            </div>
+
+            <!-- Success Banner (muncul setelah kirim) -->
+            <div class="lapor-success-banner" id="successBanner">
+              <div class="success-title">🎉 Laporan berhasil dicatat (Mode Demo)</div>
+              <div class="code-row">
+                <span class="code-value" id="successCode">BV-2026-001</span>
+                <button class="btn-copy-code" id="btnCopyCode" onclick="copyReportCode()">Salin kode</button>
+              </div>
+              <p class="success-hint">Gunakan kode ini di panel "Lacak laporan" untuk memantau status.</p>
+            </div>
+
+            <!-- Form Error Feedback -->
+            <div id="formFeedback"></div>
+
+            <form id="reportSmokeForm" novalidate>
+
+              <!-- Wilayah Row: Provinsi / Kabupaten / Desa -->
+              <div class="lapor-wilayah-row">
+                <div class="form-group">
+                  <label for="inputProvince" class="form-label">Provinsi <span style="color:var(--status-high)">*</span></label>
+                  <select id="inputProvince" class="form-select" required>
+                    <option value="">Pilih provinsi</option>
+                    <option value="Riau">Riau</option>
+                    <option value="Jambi">Jambi</option>
+                    <option value="Sumatera Selatan">Sumatera Selatan</option>
+                    <option value="Kalimantan Barat">Kalimantan Barat</option>
+                    <option value="Kalimantan Tengah">Kalimantan Tengah</option>
+                    <option value="Kalimantan Selatan">Kalimantan Selatan</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="inputRegency" class="form-label">Kabupaten / kota</label>
+                  <select id="inputRegency" class="form-select" disabled>
+                    <option value="">Pilih kabupaten</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="inputDesa" class="form-label">Desa / kelurahan</label>
+                  <input type="text" id="inputDesa" class="form-control" placeholder="[nama desa]" disabled>
+                </div>
+              </div>
+
+              <!-- Lokasi + GPS Button -->
+              <div class="form-group">
+                <label class="form-label">Pakai lokasi saya</label>
+                <button type="button" class="btn-gps" id="btnGpsLocate">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+                  </svg>
+                  Pakai lokasi saya
+                </button>
+                <div id="gpsStatusMsg"></div>
+              </div>
+
+              <!-- Peta mini interaktif -->
+              <div class="mini-map-placeholder" id="laporMiniMap" style="height: 140px; position: relative;">
+                <span class="map-label">Peta lokasi: klik atau geser penanda</span>
+              </div>
+
+              <!-- Titik Lokasi: Lintang (Latitude) & Bujur (Longitude) -->
+              <div class="form-group" style="margin-top:0.75rem;">
+                <label for="inputLocation" class="form-label">
+                  Titik koordinat / lokasi <span style="color:var(--status-high)">*</span>
+                </label>
+                <input type="text" id="inputLocation" class="form-control" placeholder="Contoh: 0.55210, 101.45120 atau nama patokan jalan" required>
+                <span class="form-helper">
+                  Format koordinat: <strong>Lintang (Latitude)</strong>, <strong>Bujur (Longitude)</strong>. Koordinat digunakan untuk memetakan titik laporan ke peta publik. Anda juga dapat mengetuk peta mini di atas atau memasukkan patokan jalan manual.
+                </span>
+              </div>
+
+              <!-- Yang terlihat (radio) -->
+              <div class="form-group">
+                <fieldset class="kategori-radio-group">
+                  <legend>Yang terlihat</legend>
+                  <label class="radio-item">
+                    <input type="radio" name="kategori" value="Asap" checked> Asap
+                  </label>
+                  <label class="radio-item">
+                    <input type="radio" name="kategori" value="Api terlihat"> Api terlihat
+                  </label>
+                  <label class="radio-item">
+                    <input type="radio" name="kategori" value="Bau asap"> Bau asap
+                  </label>
+                  <label class="radio-item">
+                    <input type="radio" name="kategori" value="Lainnya"> Lainnya
+                  </label>
+                </fieldset>
+              </div>
+
+              <!-- Keterangan singkat -->
+              <div class="form-group">
+                <label for="inputDesc" class="form-label">Keterangan singkat <span style="color:var(--status-high)">*</span></label>
+                <textarea id="inputDesc" class="form-control" rows="3" placeholder="[apa yang terlihat, kira-kira sejak kapan]" required></textarea>
+              </div>
+
+              <!-- Foto (opsional) -->
+              <div class="form-group">
+                <label class="form-label">Foto (opsional)</label>
+                <div class="photo-upload-area" id="photoUploadArea">
+                  <input type="file" id="inputFile" accept="image/jpeg,image/png" multiple>
+                  <span class="upload-label"><strong>Ketuk untuk ambil atau pilih foto</strong> · maks. 3 berkas · JPG/PNG · 5MB</span>
+                </div>
+                <div class="photo-preview-container" id="photoPreviewContainer"></div>
+                <span class="form-helper" style="display:block;margin-top:0.35rem;">Foto hanya tersimpan sementara di browser (tidak dikirim ke server — prototipe).</span>
+              </div>
+
+              <!-- Kontak (opsional) -->
+              <div class="form-group">
+                <label for="inputContact" class="form-label">Kontak (opsional)</label>
+                <input type="text" id="inputContact" class="form-control" placeholder="[no. HP atau email]">
+                <span class="form-helper">Data kontak tidak disimpan permanen dan tidak disebarluaskan.</span>
+              </div>
+
+              <!-- Disclaimer checkbox -->
+              <div class="lapor-disclaimer-row">
+                <input type="checkbox" id="disclaimerCheck">
+                <label for="disclaimerCheck">
+                  Saya paham laporan ini contoh dan data kontak (tidak disimpan / disimpan sementara).
+                  Lihat <a href="metodologi.html">Data &amp; Metodologi</a>.
+                </label>
+              </div>
+
+              <!-- Submit button (disabled until checkbox checked) -->
+              <button type="submit" class="btn-submit-laporan" id="btnSubmit" disabled>Kirim laporan</button>
+              <p style="font-size:0.75rem;color:var(--text-muted);margin-top:0.5rem;text-align:center;">
+                Setelah dikirim, kamu dapat kode laporan untuk dilacak.
+              </p>
+
+            </form>
+          </div>
+        </div>
+
+        <!-- ===== KOLOM KANAN: LACAK + LAPORAN TERBARU ===== -->
+        <div class="lapor-right-col">
+
+          <!-- Card: Lacak Laporan -->
+          <div class="lapor-card">
+            <div class="lapor-card-header">
+              <h3>Lacak laporan</h3>
+              <span class="lapor-section-badge">LACAK</span>
+            </div>
+
+            <form id="trackReportForm">
+              <div class="form-group">
+                <label for="trackCodeInput" class="form-label">Kode laporan</label>
+                <div class="track-input-row">
+                  <input type="text" id="trackCodeInput" class="form-control"
+                    placeholder="[mis. BV-2026-001]"
+                    style="font-family:var(--font-mono);font-weight:700;text-transform:uppercase;">
+                  <button type="submit" class="btn-track">Cari</button>
+                </div>
+              </div>
+            </form>
+
+            <!-- Tracking result container -->
+            <div id="trackResultContainer"></div>
+          </div>
+
+          <!-- Card: Laporan Terbaru -->
+          <div class="lapor-card">
+            <div class="laporan-terbaru-header">
+              <h3>Laporan terbaru</h3>
+              <span class="lapor-section-badge">DATA DEMO</span>
+            </div>
+            <div id="recentReportsList">
+              <!-- Diisi via lapor.js -->
+            </div>
+            <div class="laporan-terbaru-footer">
+              <a href="peta.html">Lihat di Peta Titik Panas &rarr;</a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <img src="assets/images/logo.svg" alt="Logo BaraVerse" class="brand__logo">
+          <span class="brand__title">BaraVerse</span>
+        </a>
+        <p>Inisiatif platform transparansi publik untuk memantau titik panas karhutla, pelaporan warga, dan keterbukaan informasi mitigasi bencana di Indonesia.</p>
+        <div class="badge badge--demo" style="width:fit-content;">PROTOTIPE WIA 2026</div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-bottom__container">
+        <span>© 2026 BaraVerse • Dikembangkan untuk Kompetisi Web Inovasi &amp; Aplikasi (WIA) 2026</span>
+        <span>Etika Data: Indikasi Anomali Satelit ≠ Pembuktian Kebakaran Pasti</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="assets/js/config.js"></script>
+  <script src="assets/vendor/leaflet/leaflet.js"></script>
+  <script src="assets/js/data/hotspots-demo.js"></script>
+  <script src="assets/js/data/regions-demo.js"></script>
+  <script src="assets/js/data/reports-demo.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/lapor.js"></script>
+</body>
+</html>

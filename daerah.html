@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detail Daerah & Transparansi Anggaran — BaraVerse</title>
+  <meta name="description" content="Informasi titik panas, indikasi luas terbakar, simulator perbandingan anggaran, dan transparansi data BTT di 6 provinsi rawan karhutla di Indonesia.">
+  <link rel="icon" type="image/svg+xml" href="assets/images/logo.svg">
+  
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="assets/css/daerah.css">
+</head>
+<body>
+
+  <!-- Global Header & Navigation -->
+  <header class="site-header">
+    <nav class="navbar" aria-label="Navigasi Utama">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo.svg" alt="Logo BaraVerse" class="brand__logo">
+        <div class="brand__text">
+          <span class="brand__title">BaraVerse</span>
+          <span class="brand__tagline">WIA 2026 • Transparansi Publik</span>
+        </div>
+      </a>
+
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html" class="nav-link">Beranda</a></li>
+        <li><a href="peta.html" class="nav-link">Peta Titik Panas</a></li>
+        <li><a href="daerah.html" class="nav-link active">Detail Daerah</a></li>
+        <li><a href="lapor.html" class="nav-link">Lapor Asap</a></li>
+        <li><a href="metodologi.html" class="nav-link">Data & Metodologi</a></li>
+        <li><a href="roadmap.html" class="nav-link">Roadmap</a></li>
+      </ul>
+
+      <div class="header-actions">
+        <a href="lapor.html" class="btn btn-sm btn-accent">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="M12 9v4m0 4h.01M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/>
+          </svg>
+          Lapor Asap
+        </a>
+
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Buka Menu Navigasi" aria-expanded="false">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" y1="6" x2="20" y2="6"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="18" x2="20" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Konten Utama: Detail Wilayah Sesuai Wireframe -->
+  <main class="site-main">
+    <div class="container">
+      
+      <!-- 1. Breadcrumb Navigasi -->
+      <nav class="daerah-breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Beranda</a>
+        <span class="sep">/</span>
+        <a href="daerah.html">Daerah</a>
+        <span class="sep">/</span>
+        <span class="current" id="daerahBreadcrumbActive">Kalimantan Tengah</span>
+      </nav>
+
+      <!-- 2. Header Wilayah & Kode -->
+      <div class="region-header-row">
+        <h1 class="region-header-title" id="regionHeaderTitle">Kalimantan Tengah</h1>
+        <span class="region-code-badge" id="regionCodeBadge">DETAIL DAERAH • P1</span>
+      </div>
+
+      <!-- 3. Tab Pilihan 6 Provinsi Prioritas -->
+      <div class="region-nav-scroll">
+        <div class="region-nav-tabs" role="tablist" aria-label="Pilihan 6 Provinsi Prioritas">
+          <button class="region-tab-btn active" data-region="kalteng" role="tab">Kalimantan Tengah</button>
+          <button class="region-tab-btn" data-region="kalbar" role="tab">Kalimantan Barat</button>
+          <button class="region-tab-btn" data-region="kalsel" role="tab">Kalimantan Selatan</button>
+          <button class="region-tab-btn" data-region="riau" role="tab">Riau</button>
+          <button class="region-tab-btn" data-region="jambi" role="tab">Jambi</button>
+          <button class="region-tab-btn" data-region="sumsel" role="tab">Sumatera Selatan</button>
+        </div>
+      </div>
+
+      <!-- 4. Tiga Kartu Indikator Utama (Top Metric Cards) -->
+      <div class="stat-grid-3">
+        <!-- Kartu 1: Titik Panas 24 Jam -->
+        <article class="metric-card">
+          <div>
+            <div class="metric-card__title">Titik panas, 24 jam terakhir</div>
+            <div class="metric-card__value" id="valHotspotsCount">18</div>
+            <p class="metric-card__description">
+              Jumlah anomali panas yang terdeteksi satelit dalam 24 jam terakhir.
+            </p>
+          </div>
+          <div class="metric-card__source">Sumber: NASA FIRMS</div>
+        </article>
+
+        
+        <!-- Kartu 2: Indikasi Luas Terbakar -->
+        <article class="metric-card">
+          <div>
+            <div class="metric-card__title">Indikasi luas terbakar, tahun ini</div>
+            <div class="metric-card__value" id="valBurnedArea">3.410,8 <span class="unit">ha</span></div>
+
+            <p class="metric-card__description">
+              Estimasi luas area terdampak kebakaran yang tercatat sepanjang tahun ini.
+            </p>
+        </div>
+
+  <div class="metric-card__source" id="valBurnedSource">
+    Sumber: SiPongi / BNPB, per 21 Okt 2026
+  </div>
+</article>
+
+
+        <!-- Kartu 3: Cuplikan Peta Provinsi (Desktop & Tablet) -->
+        <article class="metric-card map-preview-card">
+          <div>
+            <div class="metric-card__title" id="mapPreviewTitle">Cuplikan peta titik panas</div>
+            <div class="map-preview-box" id="mapPreviewBox" style="height: 120px; position: relative;">
+              <!-- Mini map Leaflet dirender di sini via daerah.js -->
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; font-size: 0.72rem; color: var(--text-muted); margin-top: 0.25rem;">
+              <span id="mapPreviewLegend">🔴 Titik Panas Provinsi</span>
+              <span id="mapPreviewCountBadge" style="font-weight: 700; color: #DC2626;">18 titik</span>
+            </div>
+          </div>
+          <div style="margin-top: 0.5rem;">
+            <a id="btnOpenFullMap" href="peta.html?provinsi=kalteng" class="map-preview-link">
+              Buka di Peta Titik Panas &rarr;
+            </a>
+          </div>
+        </article>
+      </div>
+
+      <!-- Kartu Aksi Peta pada Layar Mobile -->
+      <div class="mobile-map-action-card" style="margin-bottom: 1.75rem;">
+        <a id="btnMobileOpenFullMap" href="peta.html?provinsi=kalteng" class="mobile-map-action-btn">
+          <span>Lihat titik panas di Peta</span>
+          <span style="font-size: 1.25rem;">&rarr;</span>
+        </a>
+      </div>
+
+      <!-- 5. SECTION: ANGGARAN JADI CERITA -->
+      <section class="section-anchor" aria-labelledby="headingAnggaranCerita">
+        <div class="section-title-row">
+          <h2 id="headingAnggaranCerita" class="section-title-h2">Anggaran Jadi Cerita</h2>
+          <span class="badge-outline-primary">PANEL UTAMA</span>
+          <span class="badge-outline-sample">DATA SAMPEL</span>
+        </div>
+
+        <div class="story-grid-2">
+          <!-- Kartu Anggaran -->
+          <article class="story-box">
+            <div class="story-box__label">Anggaran</div>
+            <div class="story-box__value" id="storyBudgetValue">Rp 64,5 miliar</div>
+            <p class="story-box__text" id="storyBudgetText">
+              BTT dan alokasi pencegahan 2025 di wilayah ini setara dengan <strong>pengadaan ±43 unit mobil pemadam tangki karhutla</strong>.
+            </p>
+            <div class="story-box__source" id="storyBudgetSource">
+              Sumber: BPKAD & BPBD Prov. Kalimantan Tengah, TA 2025
+            </div>
+          </article>
+
+          <!-- Kartu Dampak -->
+          <article class="story-box">
+            <div class="story-box__label">Dampak</div>
+            <div class="story-box__value" id="storyBurnedValue">3.410,8 ha terbakar</div>
+            <p class="story-box__text" id="storyBurnedText">
+              Luas ini setara dengan <strong>4.777 lapangan bola</strong> standar internasional.
+            </p>
+            <div class="story-box__source" id="storyBurnedSource">
+              Sumber: SiPongi / BNPB, per 21 Okt 2026
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. SECTION: COBA SENDIRI (SIMULATOR ANGGARAN) -->
+      <section class="section-anchor" aria-labelledby="headingCobaSendiri">
+        <div class="simulator-card">
+          <div class="section-title-row" style="margin-bottom: 1.25rem;">
+            <h3 id="headingCobaSendiri" class="section-title-h2" style="font-size: 1.25rem;">Coba sendiri</h3>
+            <span class="badge-outline-primary" style="font-size: 0.65rem;">SIMULATOR</span>
+            <span class="badge-outline-sample" style="font-size: 0.65rem;">ILUSTRASI</span>
+          </div>
+
+          <div class="simulator-grid">
+            <!-- Sisi Kiri: Slider dan Pilihan Satuan -->
+            <div class="sim-controls">
+              <div class="sim-label">Besar anggaran</div>
+              
+              <div class="sim-slider-wrap">
+                <input type="range" id="simBudgetSlider" class="sim-range-input" min="1" max="100" value="25" step="1" aria-label="Besar Anggaran Simulasi (Miliar Rupiah)">
+                <div class="sim-range-values">
+                  <span>[Rp 1 miliar]</span>
+                  <span class="sim-active-value" id="simActiveValue">[Rp 25 miliar]</span>
+                  <span>[Rp 100 miliar]</span>
+                </div>
+              </div>
+
+              <fieldset class="sim-fieldset">
+                <legend>Bandingkan dengan satuan</legend>
+                
+                <label class="sim-radio-option">
+                  <input type="radio" name="simUnitRadio" value="damkar" checked>
+                  <span>Mobil Pemadam Tangki (Rp 1,5 M)</span>
+                </label>
+
+                <label class="sim-radio-option">
+                  <input type="radio" name="simUnitRadio" value="sumur_bor">
+                  <span>Sumur Bor Gambut Dalam (Rp 25 Juta)</span>
+                </label>
+
+                <label class="sim-radio-option">
+                  <input type="radio" name="simUnitRadio" value="apd_pompa">
+                  <span>Paket APD & Pompa Portable (Rp 15 Juta)</span>
+                </label>
+
+                <label class="sim-radio-option" style="border-top: 1px dashed #E2E8F0; padding-top: 0.5rem; margin-top: 0.25rem;">
+                  <input type="radio" name="simUnitRadio" value="nasi_padang">
+                  <span>Porsi Nasi Padang (Asumsi Rp 25.000)</span>
+                </label>
+
+                <label class="sim-radio-option">
+                  <input type="radio" name="simUnitRadio" value="ukt_mahasiswa">
+                  <span>Semester UKT Mahasiswa (Asumsi Rp 2,5 Juta)</span>
+                </label>
+              </fieldset>
+            </div>
+
+            <!-- Sisi Kanan: Output Kalkulasi Dinamis -->
+            <div class="sim-result-box">
+              <div class="sim-result-sub">Setara dengan</div>
+              <div class="sim-result-big" id="simResultBig">16 Unit Mobil Damkar</div>
+              <p class="sim-result-story" id="simResultStory">
+                Dengan alokasi anggaran <strong>Rp 25 miliar</strong>, daerah dapat mengadakan <strong>16 Unit Mobil Damkar</strong> (unit mobil pemadam tangki bertekanan tinggi untuk menjangkau titik api gambut).
+              </p>
+              <div class="sim-result-price-source" id="simResultPriceSource">
+                Harga satuan: Katalog Elektronik LKPP / Standar Satuan Harga Pengadaan 2025
+              </div>
+            </div>
+          </div>
+
+          <div class="sim-caption-footer">
+            FIG-02 · Simulator perbandingan anggaran. Perbandingan hanya ilustrasi dan memakai harga satuan standar katalog pengadaan, bukan rincian belanja operasional daerah.
+          </div>
+        </div>
+
+        <!-- Callout Penegasan Konteks & Etika Transparansi -->
+        <div class="context-quote-bar">
+          Ditampilkan sebagai konteks, bukan penilaian kinerja pemerintah daerah. Anggaran besar tanpa penurunan luas terbakar belum tentu berarti ada kesalahan.
+        </div>
+      </section>
+
+      <!-- 7. SECTION: TREN TITIK PANAS (GRAFIK) -->
+      <section class="section-anchor" aria-labelledby="headingTrenGrafik">
+        <div class="chart-card">
+          <div class="chart-header-row">
+            <div style="display: flex; align-items: center; gap: 0.5rem;">
+              <h2 id="headingTrenGrafik" class="section-title-h2">Tren titik panas</h2>
+              <span class="badge-outline-primary">GRAFIK</span>
+            </div>
+
+            <div class="chart-toggle-group" role="group" aria-label="Pilihan Rentang Grafik">
+              <button type="button" id="btnChartWeekly" class="chart-toggle-btn active">Per minggu</button>
+              <button type="button" id="btnChartMonthly" class="chart-toggle-btn">Per bulan</button>
+            </div>
+          </div>
+
+          <div class="chart-canvas-wrap">
+            <canvas id="hotspotTrendCanvas"></canvas>
+          </div>
+
+          <div class="chart-footer-row">
+            <span id="chartPeriodStart">[Awal periode]</span>
+            <span>FIG-01 · Tren titik panas. Sumber: NASA FIRMS / SiPongi</span>
+            <span id="chartPeriodEnd">[Akhir periode]</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. SECTION: KABUPATEN SAMPEL (TABEL BTT) -->
+      <section class="section-anchor" aria-labelledby="headingKabupatenSampel">
+        <div class="btt-table-card">
+          <div class="section-title-row">
+            <h2 id="headingKabupatenSampel" class="section-title-h2">Kabupaten sampel</h2>
+            <span class="badge-outline-primary">TABEL BTT</span>
+            <span class="badge-outline-sample">DATA SAMPEL</span>
+          </div>
+
+          <div class="table-responsive-box">
+            <table class="btt-table">
+              <thead>
+                <tr>
+                  <th>Kabupaten</th>
+                  <th>BTT 2021</th>
+                  <th>BTT 2022</th>
+                  <th>BTT 2023</th>
+                  <th>BTT 2024</th>
+                  <th>Sumber</th>
+                </tr>
+              </thead>
+              <tbody id="bttTableBody">
+                <!-- Diisi via daerah.js -->
+              </tbody>
+            </table>
+          </div>
+
+          <div class="btt-footer-note" id="bttFooterNote">
+            BTT mencakup bencana lain selain karhutla. Kabupaten lain masuk roadmap.
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Baris Sumber Data Bawah & Tautan Metodologi -->
+      <div class="bottom-meta-bar">
+        <span>Sumber data: NASA FIRMS • SiPongi (Kemenhut) • BNPB • BPKAD daerah</span>
+        <a href="metodologi.html">Data &amp; Metodologi (P2) &rarr;</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <img src="assets/images/logo.svg" alt="Logo BaraVerse" class="brand__logo">
+          <span class="brand__title">BaraVerse</span>
+        </a>
+        <p>Inisiatif platform transparansi publik untuk memantau titik panas karhutla, pelaporan warga, dan keterbukaan informasi mitigasi bencana di Indonesia.</p>
+        <div class="badge badge--demo" style="width: fit-content;">PROTOTIPE WIA 2026</div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-bottom__container">
+        <span>© 2026 BaraVerse • Dikembangkan untuk Kompetisi Web Inovasi & Aplikasi (WIA) 2026</span>
+        <span>Etika Data: Indikasi Anomali Satelit ≠ Pembuktian Kebakaran Pasti</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+    <script src="assets/js/config.js"></script>
+    <script src="assets/vendor/leaflet/leaflet.js"></script>
+    <script src="assets/js/data/hotspots-demo.js"></script>
+    <script src="assets/js/data/regions-demo.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/map.js"></script>
+    <script src="assets/js/daerah.js"></script>
+</body>
+</html>
