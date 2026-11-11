@@ -40,7 +40,7 @@ Persiapan:
 
 Langkah Instalasi dan Menjalankan Website:
 1. Clone repository project:
-git clone (dri github)
+git clone (https://github.com/qaaah/wiu-wiu.git)
 
 2. Buka folder project BaraVerse menggunakan Visual Studio Code.
 
