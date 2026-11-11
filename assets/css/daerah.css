@@ -1,0 +1,754 @@
+/* ==========================================================================
+   BaraVerse - DETAIL DAERAH & ANGGARAN STYLES
+   ========================================================================== */
+
+/* 1. Breadcrumb */
+.daerah-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.daerah-breadcrumb a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.daerah-breadcrumb a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.daerah-breadcrumb .sep {
+  color: #CBD5E1;
+  font-weight: 300;
+}
+
+.daerah-breadcrumb .current {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* 2. Header Wilayah & Tab Pilihan */
+.region-header-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+.region-header-title {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0F172A;
+  letter-spacing: -0.02em;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.region-code-badge {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Tab Navigasi Provinsi - Flex Wrap Responsif Tanpa Scroll Horizontal */
+.region-nav-scroll {
+  position: relative;
+  margin-bottom: 1.75rem;
+  width: 100%;
+}
+
+.region-nav-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.625rem;
+  padding: 0;
+  width: 100%;
+}
+
+.region-tab-btn {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  color: #334155;
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 0.625rem 1.15rem;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.15s ease;
+  box-shadow: var(--shadow-sm);
+  flex: 1 1 auto;
+  min-width: 140px;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .region-tab-btn {
+    flex: 1 1 calc(50% - 0.5rem);
+    min-width: 0;
+    font-size: 0.8125rem;
+    padding: 0.5rem 0.75rem;
+  }
+}
+
+.region-tab-btn:hover {
+  border-color: #0F4C3A;
+  color: #0F4C3A;
+  background-color: #F8FAFC;
+}
+
+.region-tab-btn.active {
+  background-color: #0F172A;
+  border-color: #0F172A;
+  color: #FFFFFF;
+  box-shadow: 0 2px 4px rgba(15, 23, 42, 0.15);
+}
+
+/* 3. Tiga Kartu Indikator Utama (Top Metric Cards) */
+.stat-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 2.25rem;
+}
+
+.metric-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+.metric-card__title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #64748B;
+  margin-bottom: 0.5rem;
+}
+
+.metric-card__value {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.1;
+  margin-bottom: 0.5rem;
+  font-feature-settings: "tnum";
+}
+
+.metric-card__value .unit {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #475569;
+  margin-left: 0.25rem;
+}
+
+.metric-card__source {
+  font-size: 0.75rem;
+  color: #94A3B8;
+}
+
+/* Card 3: Cuplikan Peta Provinsi */
+.map-preview-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.map-preview-box {
+  background: #F1F5F9;
+  border: 1px solid #CBD5E1;
+  border-radius: var(--radius-sm);
+  height: 80px;
+  position: relative;
+  overflow: hidden;
+  margin: 0.5rem 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.map-preview-box .map-line {
+  position: absolute;
+  width: 120%;
+  height: 1px;
+  background: #94A3B8;
+  transform: rotate(-15deg);
+  top: 45%;
+}
+
+.map-preview-box .map-dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #0F172A;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px #FFFFFF;
+}
+
+.map-preview-link {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #0F4C3A;
+  text-decoration: underline;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.25rem;
+}
+
+.map-preview-link:hover {
+  color: var(--color-primary-light);
+}
+
+.mobile-map-action-card {
+  display: none;
+}
+
+/* 4. Section: Anggaran Jadi Cerita */
+.section-anchor {
+  margin-bottom: 2.25rem;
+}
+
+.section-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.section-title-h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin: 0;
+}
+
+.badge-outline-primary {
+  background-color: transparent;
+  color: #0F4C3A;
+  border: 1px solid #0F4C3A;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+}
+
+.badge-outline-sample {
+  background-color: transparent;
+  color: #D97706;
+  border: 1px solid #D97706;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 4px;
+  letter-spacing: 0.04em;
+}
+
+.story-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+.story-box {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.story-box__label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: #64748B;
+  margin-bottom: 0.5rem;
+}
+
+.story-box__value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #0F172A;
+  margin-bottom: 0.75rem;
+  line-height: 1.2;
+}
+
+.story-box__text {
+  font-size: 0.9375rem;
+  color: #334155;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+  flex-grow: 1;
+}
+
+.story-box__text strong {
+  color: #0F172A;
+}
+
+.story-box__source {
+  font-size: 0.75rem;
+  color: #94A3B8;
+  border-top: 1px solid #F1F5F9;
+  padding-top: 0.75rem;
+}
+
+/* 5. Section: Coba Sendiri (Simulator Anggaran) */
+.simulator-card {
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.25rem;
+}
+
+.simulator-grid {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 2rem;
+  align-items: stretch;
+}
+
+/* Slider Section */
+.sim-controls {
+  display: flex;
+  flex-direction: column;
+}
+
+.sim-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #0F172A;
+  margin-bottom: 0.75rem;
+}
+
+.sim-slider-wrap {
+  margin-bottom: 1.25rem;
+}
+
+.sim-range-input {
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: #E2E8F0;
+  outline: none;
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.sim-range-input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #1565C0;
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+
+.sim-range-input::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.sim-range-values {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.8125rem;
+  color: #64748B;
+  margin-top: 0.5rem;
+}
+
+.sim-active-value {
+  font-size: 1.0625rem;
+  font-weight: 800;
+  color: #0F172A;
+  font-family: var(--font-mono);
+}
+
+/* Radio Satuan Pembanding */
+.sim-fieldset {
+  border: 1px solid #CBD5E1;
+  border-radius: var(--radius-sm);
+  padding: 0.875rem 1rem;
+  margin-top: 0.5rem;
+}
+
+.sim-fieldset legend {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #475569;
+  padding: 0 0.4rem;
+}
+
+.sim-radio-option {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.4rem 0;
+  font-size: 0.875rem;
+  color: #334155;
+  cursor: pointer;
+}
+
+.sim-radio-option input[type="radio"] {
+  accent-color: #1565C0;
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* Hasil Perhitungan Box (Dashed Outline sesuai wireframe) */
+.sim-result-box {
+  background: #F8FAFC;
+  border: 1.5px dashed #94A3B8;
+  border-radius: var(--radius-sm);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 0.25rem;
+}
+
+.sim-result-sub {
+  font-size: 0.875rem;
+  color: #64748B;
+  margin-bottom: 0.75rem;
+}
+
+.sim-result-big {
+  font-size: 2.25rem;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.15;
+  margin-bottom: 0.75rem;
+}
+
+.sim-result-story {
+  font-size: 0.875rem;
+  color: #334155;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.sim-result-price-source {
+  font-size: 0.75rem;
+  color: #94A3B8;
+  border-top: 1px solid #E2E8F0;
+  padding-top: 0.5rem;
+}
+
+.sim-caption-footer {
+  font-size: 0.75rem;
+  color: #64748B;
+  margin-top: 0.75rem;
+}
+
+/* Callout Konteks Anggaran */
+.context-quote-bar {
+  border-left: 3px solid #64748B;
+  padding-left: 1rem;
+  font-size: 0.875rem;
+  color: #475569;
+  line-height: 1.5;
+  margin: 1.5rem 0 2.5rem 0;
+}
+
+/* 6. Section: Tren Titik Panas (Grafik) */
+.chart-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 2.25rem;
+}
+
+.chart-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.chart-toggle-group {
+  display: inline-flex;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.chart-toggle-btn {
+  background: #FFFFFF;
+  border: none;
+  padding: 0.45rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.chart-toggle-btn:hover {
+  background: #F1F5F9;
+  color: #0F172A;
+}
+
+.chart-toggle-btn.active {
+  background: #0F172A;
+  color: #FFFFFF;
+}
+
+.chart-canvas-wrap {
+  width: 100%;
+  height: 260px;
+  position: relative;
+  margin-bottom: 0.75rem;
+}
+
+.chart-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: #64748B;
+  margin-top: 0.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* 7. Section: Kabupaten Sampel (Tabel BTT) */
+.btt-table-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-md);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 2.25rem;
+}
+
+.table-responsive-box {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 1rem 0;
+  border: 1px solid #E2E8F0;
+  border-radius: var(--radius-sm);
+}
+
+.btt-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.btt-table th {
+  background-color: #F8FAFC;
+  color: #0F172A;
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+  border-bottom: 2px solid #E2E8F0;
+  font-size: 0.8125rem;
+  letter-spacing: 0.02em;
+}
+
+.btt-table td {
+  padding: 0.875rem 1rem;
+  border-bottom: 1px solid #F1F5F9;
+  color: #334155;
+}
+
+.btt-table tr:last-child td {
+  border-bottom: none;
+}
+
+.btt-table tr:hover td {
+  background-color: #F8FAFC;
+}
+
+.btt-table td.money {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: #0F172A;
+}
+
+.btt-footer-note {
+  font-size: 0.75rem;
+  color: #64748B;
+  line-height: 1.5;
+  margin-top: 0.75rem;
+}
+
+/* 8. Bottom Meta Bar */
+.bottom-meta-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8125rem;
+  color: #64748B;
+  padding: 1.25rem 0 2rem 0;
+  border-top: 1px solid #E2E8F0;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.bottom-meta-bar a {
+  font-weight: 700;
+  color: #0F4C3A;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (MOBILE ADAPTATION)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .region-header-title {
+    font-size: 1.5rem;
+  }
+
+  /* 3 Kartu jadi 1 Kolom Vertikal */
+  .stat-grid-3 {
+    grid-template-columns: 1fr;
+    gap: 0.875rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .map-preview-card {
+    display: none;
+  }
+
+  .mobile-map-action-card {
+    display: block;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
+    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .mobile-map-action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    color: #0F172A;
+    font-size: 0.9375rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  /* Anggaran Jadi Cerita jadi 1 Kolom */
+  .story-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 0.875rem;
+  }
+
+  .story-box {
+    padding: 1.25rem;
+  }
+
+  .story-box__value {
+    font-size: 1.625rem;
+  }
+
+  /* Simulator jadi 1 Kolom */
+  .simulator-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .simulator-card {
+    padding: 1.25rem;
+  }
+
+  .sim-result-big {
+    font-size: 1.75rem;
+  }
+
+  /* Grafik */
+  .chart-card {
+    padding: 1.25rem;
+  }
+
+  .chart-canvas-wrap {
+    height: 220px;
+  }
+
+  /* Tabel */
+  .btt-table-card {
+    padding: 1.25rem;
+  }
+
+  .bottom-meta-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+.metric-card__description {
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin: 0.75rem 0 0;
+  max-width: 95%;
+  min-height: 2.8rem;
+}
+
+.metric-card__value {
+  min-height: 3.5rem;
+  display: flex;
+  align-items: center;
+}
+
+/* Perapian isi kotak hasil simulator */
+.sim-result-box .sim-result-sub {
+  font-size: 0.875rem !important;
+  margin-bottom: 0.6rem !important;
+}
+
+.sim-result-box .sim-result-big {
+  font-size: 1.65rem !important;
+  line-height: 1.3 !important;
+  margin-bottom: 0.85rem !important;
+  max-width: 100%;
+}
+
+.sim-result-box .sim-result-story {
+  font-size: 0.875rem !important;
+  line-height: 1.6 !important;
+  margin-bottom: 1rem !important;
+}
+
+.sim-result-box .sim-result-price-source {
+  font-size: 0.72rem !important;
+  line-height: 1.5 !important;
+  padding-top: 0.65rem !important;
+}

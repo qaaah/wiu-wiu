@@ -1,0 +1,308 @@
+/**
+ * BaraVerse — Data & Metodologi Page Styles (Tahap 2B)
+ * Sesuai wireframe desktop & mobile
+ */
+
+/* ============================================================
+   PAGE HEADER
+   ============================================================ */
+.metod-page-header {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.4rem;
+  flex-wrap: wrap;
+}
+.metod-page-header h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0;
+}
+.metod-page-badge {
+  font-size: 0.6875rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent, #D97706);
+  border: 1.5px solid currentColor;
+  border-radius: 4px;
+  padding: 0.15rem 0.5rem;
+}
+.metod-page-desc {
+  font-size: 0.9375rem;
+  color: var(--text-secondary, #475569);
+  margin: 0.25rem 0 1.5rem;
+  line-height: 1.55;
+}
+
+/* ============================================================
+   SECTION TABS NAV
+   ============================================================ */
+.metod-tabs-nav {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+.metod-tab-btn {
+  padding: 0.5rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  border: 1.5px solid var(--border-color, #E2E8F0);
+  border-radius: var(--radius-md, 8px);
+  background: var(--bg-surface, #fff);
+  color: var(--text-secondary, #475569);
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+.metod-tab-btn:hover,
+.metod-tab-btn.active {
+  border-color: var(--color-primary, #0F4C3A);
+  color: var(--color-primary, #0F4C3A);
+  background: var(--bg-surface-alt, #F8FAFC);
+}
+
+/* ============================================================
+   SECTION WRAPPER
+   ============================================================ */
+.metod-section {
+  background: var(--bg-surface, #fff);
+  border: 1px solid var(--border-color, #E2E8F0);
+  border-radius: var(--radius-lg, 12px);
+  padding: 1.75rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+.metod-section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border-color, #E2E8F0);
+}
+.metod-section-header h2 {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0;
+}
+.metod-section-badge {
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-accent, #D97706);
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  padding: 0.1rem 0.4rem;
+}
+
+/* ============================================================
+   SUMBER DATA TABLE
+   ============================================================ */
+.metod-data-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--radius-md, 8px);
+  border: 1px solid var(--border-color, #E2E8F0);
+}
+.metod-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.metod-data-table th {
+  background: var(--bg-surface-alt, #F8FAFC);
+  color: var(--text-primary);
+  font-weight: 700;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 2px solid var(--border-color, #E2E8F0);
+  white-space: nowrap;
+}
+.metod-data-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--border-color, #E2E8F0);
+  color: var(--text-secondary, #475569);
+  vertical-align: top;
+  line-height: 1.5;
+}
+.metod-data-table tr:last-child td {
+  border-bottom: none;
+}
+.metod-data-table td strong {
+  color: var(--text-primary);
+}
+
+/* Mobile: card layout for table */
+@media (max-width: 640px) {
+  .metod-data-table-wrap {
+    border: none;
+  }
+  .metod-data-table thead { display: none; }
+  .metod-data-table tr {
+    display: block;
+    border: 1px solid var(--border-color, #E2E8F0);
+    border-radius: var(--radius-md, 8px);
+    margin-bottom: 0.75rem;
+    padding: 0.875rem;
+  }
+  .metod-data-table td {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.4rem 0;
+    border-bottom: 1px dashed var(--border-color, #E2E8F0);
+    font-size: 0.8125rem;
+  }
+  .metod-data-table td:last-child { border-bottom: none; }
+  .metod-data-table td::before {
+    content: attr(data-label);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted, #94A3B8);
+  }
+}
+
+/* ============================================================
+   CARA MEMBACA DATA — 3-column card grid
+   ============================================================ */
+.metod-cara-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+@media (max-width: 700px) {
+  .metod-cara-grid { grid-template-columns: 1fr; }
+}
+.metod-cara-card {
+  border: 1px solid var(--border-color, #E2E8F0);
+  border-radius: var(--radius-md, 8px);
+  padding: 1.1rem;
+  background: var(--bg-surface-alt, #F8FAFC);
+}
+.metod-cara-card-icon {
+  width: 40px;
+  height: 40px;
+  background: var(--bg-surface, #fff);
+  border: 1px solid var(--border-color, #E2E8F0);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  margin-bottom: 0.65rem;
+}
+.metod-cara-card h3 {
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 0.35rem;
+}
+.metod-cara-card p {
+  font-size: 0.8125rem;
+  color: var(--text-secondary, #475569);
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* ============================================================
+   UNDUH DATA — download cards
+   ============================================================ */
+.metod-unduh-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid var(--border-color, #E2E8F0);
+  border-radius: var(--radius-md, 8px);
+  overflow: hidden;
+}
+.metod-unduh-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border-color, #E2E8F0);
+  background: var(--bg-surface, #fff);
+  flex-wrap: wrap;
+}
+.metod-unduh-row:last-child { border-bottom: none; }
+.metod-unduh-info .unduh-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+.metod-unduh-info .unduh-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted, #94A3B8);
+  margin-top: 0.15rem;
+}
+.btn-unduh-csv {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  background: var(--color-primary, #0F4C3A);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-md, 8px);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+.btn-unduh-csv:hover { background: var(--color-primary-dark, #0A3328); }
+.btn-unduh-csv.outline {
+  background: transparent;
+  color: var(--color-primary, #0F4C3A);
+  border: 1.5px solid var(--color-primary, #0F4C3A);
+}
+.btn-unduh-csv.outline:hover {
+  background: var(--color-primary, #0F4C3A);
+  color: #fff;
+}
+.btn-unduh-pdf {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  background: transparent;
+  color: var(--text-secondary, #475569);
+  border: 1.5px solid var(--border-color, #E2E8F0);
+  border-radius: var(--radius-md, 8px);
+  cursor: not-allowed;
+  white-space: nowrap;
+  opacity: 0.6;
+  text-decoration: none;
+}
+
+.metod-unduh-footer {
+  font-size: 0.75rem;
+  color: var(--text-muted, #94A3B8);
+  margin-top: 0.75rem;
+  line-height: 1.5;
+}
+
+/* DATA SAMPEL badge */
+.badge-sampel {
+  display: inline-block;
+  font-size: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent, #D97706);
+  border: 1.5px solid currentColor;
+  border-radius: 3px;
+  padding: 0.1rem 0.3rem;
+  vertical-align: middle;
+  margin-left: 0.3rem;
+}
